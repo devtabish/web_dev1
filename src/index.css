@@ -1,7 +1,11 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
+@custom-variant dark (&:where(.dark, .dark *));
 
-html,
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   overflow-x: hidden;
 }

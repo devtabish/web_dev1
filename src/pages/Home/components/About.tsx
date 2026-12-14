@@ -29,7 +29,7 @@ const About: React.FC = () => {
   }
 
   return (
-    <section className='w-full py-20 bg-[#2f2f2f] text-white px-6 sm:px-16'>
+    <section className='w-full scroll-mt-16 py-20 bg-[#2f2f2f] text-white px-6 sm:px-16'>
       <div className='max-w-3xl mb-5'>
         <h4 className='text-sm uppercase tracking-widest text-[#c3e92d] font-semibold mb-3'>
           About Us
