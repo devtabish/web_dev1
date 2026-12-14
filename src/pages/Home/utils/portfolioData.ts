@@ -41,4 +41,9 @@ export const projects = [
     githubUrl: 'github.com/devtabish/pulse_chat_backend',
   },
 ]
+
+export const aboutText = [
+  'I am a frontend developer who enjoys turning ideas into clean, responsive web apps.',
+  'I work mainly with React, TypeScript and Tailwind CSS, and I am always learning new tools.',
+]
 export default techStack

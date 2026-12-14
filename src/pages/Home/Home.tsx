@@ -1,8 +1,7 @@
 import HeroSection from './components/HeroSection'
-import About from './components/About'
 import ContactUsSection from './components/ContactUsSection'
 import ProjectSection from './components/ProjectSection'
-
+import About from './components/About'
 const Home = () => (
   <>
     <HeroSection />
@@ -11,5 +10,6 @@ const Home = () => (
     <ContactUsSection />
   </>
 )
+console.log('HOME FILE USED')
 
 export default Home
