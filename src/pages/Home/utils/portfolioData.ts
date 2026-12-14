@@ -1,12 +1,12 @@
 export const profile = {
-  name: 'Your Name',
+  name: 'Tabish Amin',
   role: 'Frontend Developer',
   tagline: 'I build fast, responsive web apps with React & TypeScript.',
   resumeUrl:
     'https://drive.google.com/file/d/1yzGB6WKlrygsUdYq6FJ8uQCt2VnZ2my-/view?usp=sharing',
   email: 'tabishamin06@example.com',
-  github: 'https://github.com/tabishamin',
-  linkedin: 'https://linkedin.com/in/devtabish',
+  github: 'https://github.com/devtabish',
+  linkedin: 'https://www.linkedin.com/in/tabish-amin-050571268/',
 }
 
 export const techStack = [
