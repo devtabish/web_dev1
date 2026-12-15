@@ -1,73 +1,73 @@
-# React + TypeScript + Vite
+# Personal Portfolio Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive developer portfolio built as Project 1 of my internship.
 
-Currently, two official plugins are available:
+**Live Demo:** [your-vercel-link]
+**Repository:** https://github.com/devtabish/web_dev1
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+- Hero section with intro, social links and resume download
+- About section with categorized tech stack badges
+- Project showcase cards with live demo and GitHub links
+- Contact modal with client-side form validation
+- Dark / Light theme toggle (saved in localStorage)
+- Responsive layout, tested from 320px mobile to desktop
+- Smooth-scroll navbar with hamburger menu on mobile
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+React, TypeScript, Vite, Tailwind CSS, React Router, deployed on Vercel.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Folder Structure
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+├─ components/
+│   ├─ Header/MainNavbar.tsx     Navbar + theme toggle
+│   └─ Footer/Footer.tsx         Footer
+├─ pages/Home/
+│   ├─ Home.tsx                  Combines all sections
+│   ├─ components/               Hero, About, Project, Contact sections
+│   └─ utils/portfolioData.ts    All portfolio content (name, bio, projects)
+├─ routes/                       PublicRoutes, PrivateRoute
+├─ utils/useTheme.ts             Dark/light theme hook
+└─ BaseLayout.tsx                Navbar + page + Footer wrapper
+public/resume.pdf                Downloadable resume
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## How It Works
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- **Routing:** `PublicRoutes.tsx` maps `/` to `Home`. `BaseLayout` wraps it with the navbar and footer using `<Outlet />`.
+- **Content:** All text and links live in `portfolioData.ts`, so the content can be edited without touching components.
+- **Theme:** `useTheme` adds or removes the `dark` class on `<html>` and saves the choice in localStorage. Tailwind `dark:` classes handle the colors.
+- **Form validation:** The contact form checks name (min 2 chars), email format and message (min 10 chars), and shows errors under each field.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Run Locally
+
+```bash
+git clone https://github.com/devtabish/web_dev1.git
+cd web_dev1
+npm install
+npm run dev
 ```
+
+Build for production: `npm run build`
+
+## Git Workflow
+
+Work was done on the `dev` branch and merged into `main` after testing.
+
+## Deployment
+
+Deployed on Vercel (Framework: Vite, Build: `npm run build`, Output: `dist`).
+
+## Challenges and Learnings
+
+- [e.g. Fixed Tailwind dark mode setup with @custom-variant]
+- [e.g. Learned how routing and layouts connect in React Router]
+- [e.g. Made the layout responsive down to 320px]
+
+## Screenshots
+
+[Add 2-3 screenshots: desktop view, mobile view, dark mode]
